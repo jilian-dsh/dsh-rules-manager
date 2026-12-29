@@ -220,6 +220,8 @@ export function apply(ctx) {
 		webServer.register({
 			kind: "exact",
 			path: "/api/rules-manager/skill-usage",
+			// DSH 0.2.2-rc.2 起 webServer.register 默认 auth: "required"；本接口此前是公开只读 GET，显式保持匿名可读。
+			auth: "anonymous",
 			handler: async (req, res) => {
 				if ((req.method ?? "GET") !== "GET") {
 					sendJson(res, 405, { ok: false, error: "method not allowed" });

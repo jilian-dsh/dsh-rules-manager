@@ -25,7 +25,22 @@ await writeFile(join(home, "AGENTS.md"), FIXTURE, "utf8");
 
 const mod = await import("./index.js");
 const registered = [];
+const routes = [];
 const ctx = {
+  // 对齐 1.7+ apply 使用的真实 Cordis 面：WebServer 路由、事件监听与可选服务读取。
+  inject: (deps, callback) => {
+    if (!deps.includes("webServer")) return;
+    callback({
+      get: (name) => name === "webServer" ? {
+        register: (route) => {
+          routes.push(route);
+          return () => {};
+        },
+      } : undefined,
+    });
+  },
+  get: () => undefined,
+  on: () => () => {},
   effect: (gen) => {
     const it = gen();
     const step = it.next();
@@ -150,6 +165,17 @@ t("health: success", health.kind === "success");
 t("health: 规则总数 4", health.text.includes("规则总数：4"));
 t("health: 缺失执行等级提示", health.text.includes("缺失执行等级：3"));
 t("health: 含分区统计", health.text.includes("【分区】"));
+
+// 11. WebServer 只读统计路由（DSH 0.3 默认 auth:required；本接口必须显式匿名）
+t("route: skill-usage 已注册", routes.length === 1 && routes[0].path === "/api/rules-manager/skill-usage");
+t("route: 显式匿名（0.3 默认 required 下保持旧语义）", routes[0]?.auth === "anonymous");
+t("route: GET 返回 JSON", await new Promise((resolve) => {
+  const res = {
+    writeHead: () => {},
+    end: (body) => resolve(JSON.parse(body).ok === true),
+  };
+  void routes[0].handler({ method: "GET" }, res);
+}));
 
 await rm(home, { recursive: true, force: true });
 console.log(failed === 0 ? "\nALL TESTS PASSED" : `\n${failed} TEST(S) FAILED`);

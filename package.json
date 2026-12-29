@@ -1,6 +1,6 @@
 {
   "name": "dsh-rules-manager",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "DeepSeek Harness (dsh) rules, commands & skills manager: /rules slash command, settings panel with visual rule editing, command list, user-defined custom commands (with {input} argument support, disable/enable), skill management (view/disable/enable/delete-to-trash), and backup restore. Installable as an official dsh bundle (single package: host + web client).",
   "type": "module",
   "main": "index.js",
@@ -39,11 +39,11 @@
   "homepage": "https://github.com/jilian-dsh/dsh-rules-manager",
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.1.0-rc.3 <0.3.0-0"
+    "dsh": ">=0.1.0-rc.3 <0.4.0-0"
   },
   "dshCompat": {
     "min": "0.1.0-rc.3",
-    "max": "0.3.0-0"
+    "max": "0.4.0-0"
   },
   "dsh": {
     "bundle": {
@@ -55,9 +55,9 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.0 <5.0.0",
-    "@deepseek-ai/dsh-home-paths": ">=0.1.0-rc.3 <0.3.0-0",
-    "@deepseek-ai/dsh-llm": ">=0.1.5-rc.3 <0.3.0-0",
-    "@deepseek-ai/dsh-typert-protocol": ">=0.1.0-rc.3 <0.3.0-0"
+    "@deepseek-ai/dsh-home-paths": ">=0.1.0-rc.3 <0.4.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.1.5-rc.3 <0.4.0-0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.1.0-rc.3 <0.4.0-0"
   },
   "scripts": {
     "test": "node test-service.mjs && node test-local.mjs"

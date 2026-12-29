@@ -1,7 +1,7 @@
 # dsh-rules-manager (Rules, Commands & Skills Manager)
 
 ![license](https://img.shields.io/github/license/jilian-dsh/dsh-rules-manager)
-![version](https://img.shields.io/badge/version-1.6.0-blue)
+![version](https://img.shields.io/badge/version-1.7.1-blue)
 ![node](https://img.shields.io/badge/node-%3E%3D22-green)
 ![topic](https://img.shields.io/badge/topic-dsh--plugin-blue)
 ![lang](https://img.shields.io/badge/lang-English%20%7C%20%E4%B8%AD%E6%96%87-lightgrey)
@@ -178,7 +178,8 @@ Both tests use a **temporary DSH_HOME + AGENTS.md copy**; they never touch your 
 
 ## Fixed source
 
-- **1.6.0 (current)** is pinned to main commit `1a8ff53` (`git checkout 1a8ff53` reproduces the source shipped as npm `dsh-rules-manager@1.6.0` and GitHub Release v1.6.0).
+- **1.7.1 (current)** adapts to DSH `0.3.0-rc.5`: widens the DSH compatibility and peer ranges to `<0.4.0-0`, and declares the skill-usage GET route `auth: "anonymous"` to preserve its read-only public behavior; no business logic or data format changes.
+- **1.6.0** is pinned to main commit `1a8ff53` (`git checkout 1a8ff53` reproduces the source shipped as npm `dsh-rules-manager@1.6.0` and GitHub Release v1.6.0).
 - **1.5.4** is pinned to main commit `ee1f7669176744b71b2e3faeeb572e54cc6a5523` (full 40-char; `git checkout ee1f766` reproduces the source shipped as npm `dsh-rules-manager@1.5.4` and GitHub Release v1.5.4).
 
 ## License
